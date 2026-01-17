@@ -1,6 +1,6 @@
+import "dotenv/config";
 import express from "express";
 import cors from "cors";
-import dotenv from "dotenv";
 import session from "express-session";
 import cookieParser from "cookie-parser";
 import helmet from "helmet";
@@ -14,8 +14,8 @@ import medicationsRoutes from "./routes/medications.js";
 import testsRoutes from "./routes/tests.js";
 import "./config/database.js"; // Initialize database connection
 
-// Load environment variables
-dotenv.config();
+
+// Environment variables loaded via import "dotenv/config";
 
 const app = express();
 const PORT = process.env.PORT || 5000;

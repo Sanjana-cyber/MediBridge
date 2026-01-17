@@ -13,10 +13,12 @@ const isLocalDb =
 const pool = new Pool({
   connectionString,
   // Disable SSL for local Postgres; enable for hosted providers
-  ssl: isLocalDb ? false : { rejectUnauthorized: false },
+  ssl: isLocalDb ? false : { 
+    require: true,   
+    rejectUnauthorized: false },
   max: 20,
-  idleTimeoutMillis: 30000,
-  connectionTimeoutMillis: 2000,
+  idleTimeoutMillis: 60000,
+  connectionTimeoutMillis: 20000,
 });
 
 // Test database connection

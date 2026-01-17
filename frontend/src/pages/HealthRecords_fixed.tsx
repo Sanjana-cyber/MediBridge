@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import apiService from "@/services/apiService";
 import {
   Card,
   CardContent,
@@ -90,6 +91,7 @@ const HealthRecords = () => {
     visitDate: "",
     severity: "mild",
   });
+  
 
   useEffect(() => {
     fetchHealthRecords();
@@ -97,27 +99,16 @@ const HealthRecords = () => {
 
   const fetchHealthRecords = async () => {
     try {
-      const token = localStorage.getItem("auth_token");
-      const response = await fetch("/api/health-records", {
-        headers: {
-          Authorization: `Bearer ${token}`,
-          "Content-Type": "application/json",
-        },
-      });
-
-      if (response.ok) {
-        const data = await response.json();
-        setRecords(data.data);
-      } else {
-        toast.error("Failed to fetch health records");
-      }
-    } catch (error) {
+      setLoading(true);
+      const res = await apiService.getHealthRecords();
+      setRecords(res.data ?? res);
+    } catch (error: any) {
       console.error("Failed to fetch health records:", error);
-      toast.error("Failed to fetch health records");
+      toast.error(error?.message || "Failed to fetch health records");
     } finally {
       setLoading(false);
     }
-  };
+  }; 
 
   const handleCreateRecord = async (e: React.FormEvent) => {
     e.preventDefault();

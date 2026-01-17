@@ -27,6 +27,22 @@ class ApiService {
     return response.json();
   }
 
+  async getHealthRecords() {
+    const token = localStorage.getItem("auth_token");
+    const response = await fetch(`${API_BASE_URL}/health-records`, {
+      headers: {
+        ...(token ? { Authorization: `Bearer ${token}` } : {}),
+        'Content-Type': 'application/json',
+      },
+    });
+
+    if (!response.ok) {
+      throw new Error('Failed to get health records');
+    }
+
+    return response.json();
+  }
+
   async sendChatMessage(message, userRole, userContext, userId) {
     const response = await fetch(`${API_BASE_URL}/ai/chat`, {
       method: 'POST',
